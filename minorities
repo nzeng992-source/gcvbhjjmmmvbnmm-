@@ -1,0 +1,154 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { HeartHandshake, Globe, Users, Stethoscope, Scale, Languages } from "lucide-react";
+
+import { useState } from "react";
+
+export default function MinoritiesUnionWebsite() {
+  const [lang, setLang] = useState("en");
+
+  const content = {
+    en: {
+      title: "Minorities Union",
+      subtitle: "{content[lang].subtitle}",
+      getSupport: "Get Support",
+      joinPeer: "Join as Peer Supporter",
+      healthTitle: "{content[lang].healthTitle}",
+      healthDesc: "{content[lang].healthDesc}",
+      ctaTitle: "{content[lang].ctaTitle}",
+      ctaDesc: "{content[lang].ctaDesc}"
+    },
+    fr: {
+      title: "Union des Minorités",
+      subtitle: "Construire un système de santé et de services sociaux inclusif pour les minorités grâce à la langue, la culture et le soutien communautaire.",
+      getSupport: "Obtenir du soutien",
+      joinPeer: "Devenir pair aidant",
+      healthTitle: "Un système de santé inclusif pour les minorités",
+      healthDesc: "L’Union des Minorités collabore avec les communautés, les professionnels de la santé et les gouvernements afin de co‑concevoir des soins culturellement sécuritaires.",
+      ctaTitle: "Vous n’êtes pas seul pour naviguer dans le système",
+      ctaDesc: "Nous vous aidons à accéder aux services de santé, sociaux et gouvernementaux appropriés."
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Hero Section */}
+      <section className="bg-white py-16 px-6 shadow-sm">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="flex justify-end mb-6 gap-2">
+            <Button variant={lang === "en" ? "default" : "outline"} onClick={() => setLang("en")}>EN</Button>
+            <Button variant={lang === "fr" ? "default" : "outline"} onClick={() => setLang("fr")}>FR</Button>
+          </div>
+          <h1 className="text-4xl font-bold mb-4">{content[lang].title}</h1>
+          <p className="text-lg text-gray-600 mb-6">
+            Building a minority-inclusive health and social system through language, culture, healthcare, and community support.
+          </p>
+          <div className="flex justify-center gap-4">
+            <Button>{content[lang].getSupport}</Button>
+            <Button variant="outline">{content[lang].joinPeer}</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-16 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ServiceCard icon={<Languages />} title="Language Training" description="Practical language training for daily life, work, healthcare, and legal systems." />
+          <ServiceCard icon={<Globe />} title="Cultural Training" description="Understanding social norms, workplace culture, and rights & responsibilities." />
+          <ServiceCard icon={<Scale />} title="Law System Navigation" description="High-level guidance and referral to trusted legal and settlement services." />
+          <ServiceCard icon={<Stethoscope />} title="Healthcare Navigation" description="Helping minorities access and participate in an inclusive healthcare system." />
+          <ServiceCard icon={<Users />} title="Peer Support Groups" description="Community-led support groups for women, youth, newcomers, and families." />
+          <ServiceCard icon={<HeartHandshake />} title="Employment Services (Platinum)" description="Job readiness, credential navigation, employer connections, and inclusive workforce pathways." />
+        </div>
+      </section>
+
+      {/* Health System Vision */}
+      <section className="bg-white py-16 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-semibold mb-4">A Minority-Inclusive Healthcare System</h2>
+          <p className="text-gray-600">
+            Minorities Union works with communities, healthcare providers, and governments to co-design culturally safe care.
+            We train peer health navigators and build trust between minority communities and health systems.
+          </p>
+        </div>
+      </section>
+
+      {/* Platinum Members */}
+      <section className="bg-white py-16 px-6">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-3xl font-semibold mb-4">Platinum Members</h2>
+          <p className="text-gray-600 mb-8">
+            Strategic partners committed to inclusive employment, health, and social integration for minority communities.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="rounded-2xl shadow-sm border-2 border-yellow-400">
+              <CardContent className="p-6 text-center">
+                <div className="text-sm font-semibold text-yellow-600 mb-2">PLATINUM</div>
+                <h3 className="text-lg font-semibold mb-2">Employment Services</h3>
+                <p className="text-gray-600 text-sm">
+                  Integrated employment navigation, job readiness, employer connections, and workforce pathways for minority communities.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-16 px-6 text-center">
+        <h2 className="text-2xl font-semibold mb-4">You are not alone in navigating the system</h2>
+        <p className="text-gray-600 mb-6">Let us connect you to the right health, social, employment, and government support.</p>
+        <Button size="lg">Request Health, Employment & Social Support</Button>
+      </section>
+
+      {/* Footer */}
+      {/* Partner Tiers */}
+      <section className="bg-gray-100 py-16 px-6">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-3xl font-semibold mb-6">Partner Membership Tiers</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="rounded-2xl shadow-sm border-2 border-yellow-400">
+              <CardContent className="p-6">
+                <h3 className="font-semibold mb-2">Platinum</h3>
+                <p className="text-sm text-gray-600">Integrated employment, healthcare, and system-level partners co-building inclusive pathways.</p>
+              </CardContent>
+            </Card>
+            <Card className="rounded-2xl shadow-sm">
+              <CardContent className="p-6">
+                <h3 className="font-semibold mb-2">Gold</h3>
+                <p className="text-sm text-gray-600">Service providers and nonprofits offering referrals, training, and community programs.</p>
+              </CardContent>
+            </Card>
+            <Card className="rounded-2xl shadow-sm">
+              <CardContent className="p-6">
+                <h3 className="font-semibold mb-2">Community</h3>
+                <p className="text-sm text-gray-600">Grassroots groups, volunteers, and peer supporters strengthening trust and access.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-gray-900 text-gray-100 py-8 px-6">
+        <div className="max-w-5xl mx-auto text-center text-sm">
+          <p>© {new Date().getFullYear()} Minorities Union. All rights reserved.</p>
+          <p className="mt-2 text-gray-400">
+            Disclaimer: We do not provide legal or medical advice. We connect individuals to trusted services.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function ServiceCard({ icon, title, description }) {
+  return (
+    <Card className="rounded-2xl shadow-sm">
+      <CardContent className="p-6 text-center">
+        <div className="flex justify-center mb-4">{icon}</div>
+        <h3 className="text-lg font-semibold mb-2">{title}</h3>
+        <p className="text-gray-600 text-sm">{description}</p>
+      </CardContent>
+    </Card>
+  );
+}
